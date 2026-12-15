@@ -3,7 +3,7 @@ title: "欢迎使用 Argon Hugo 主题"
 date: 2024-01-12
 categories: ["示例"]
 tags: ["Hugo", "Argon", "主题"]
-image: "/assets/img/banner.jpg"
+image: "/assets/img/banner.webp"
 description: "这是一篇示例文章，展示 Argon Hugo 主题的功能"
 ---
 
@@ -55,7 +55,7 @@ $$
 
 ## 图片
 
-![示例图片](/assets/img/banner.jpg)
+![示例图片](/assets/img/banner.webp)
 
 ## 列表
 

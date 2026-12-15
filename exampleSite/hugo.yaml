@@ -50,9 +50,7 @@ params:
     enableTypingEffect: false
     typingEffectInterval: 100
     subtitle: "简洁优雅的 Hugo 博客主题"
-    backgroundUrl: "/assets/img/banner.jpg"
-    backgroundHideShapes: false
-    backgroundColorType: "shape-primary"
+    backgroundUrl: "/assets/img/banner.webp"
 
   # 侧栏
   sidebar:
@@ -74,7 +72,7 @@ params:
         url: "/page/author/"
       - name: "关于"
         url: "/about/"
-    authorImage: "/assets/img/auther.jpg"
+    authorImage: ""
     authorName: "Argon"
     authorLinks:
       - name: "GitHub"
