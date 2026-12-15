@@ -16,9 +16,6 @@
     <button id="fabtn_back_to_top" class="btn btn-icon btn-neutral fabtn shadow-sm" type="button" aria-label="{{ T "backToTop" }}" tooltip="{{ T "backToTop" }}">
         <span class="btn-inner--icon"><i class="fa fa-angle-up"></i></span>
     </button>
-    <button id="fabtn_go_to_comment" class="btn btn-icon btn-neutral fabtn shadow-sm d-none" type="button" {{ if not (index $fab "showGotocommentButton") }}style='display: none;'{{ end }} aria-label="{{ T "comment" }}" tooltip="{{ T "comment" }}">
-        <span class="btn-inner--icon"><i class="fa fa-comment-o"></i></span>
-    </button>
     <button id="fabtn_toggle_darkmode" class="btn btn-icon btn-neutral fabtn shadow-sm" type="button" {{ if not (index $fab "showDarkmodeButton") }}style='display: none;'{{ end }} aria-label="{{ T "darkMode" }}" tooltip-darkmode="{{ T "darkMode" }}" tooltip-blackmode="{{ T "blackMode" }}" tooltip-lightmode="{{ T "lightMode" }}">
         <span class="btn-inner--icon"><i class="fa fa-moon-o"></i><i class='fa fa-lightbulb-o'></i></span>
     </button>

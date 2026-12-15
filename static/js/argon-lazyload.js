@@ -27,16 +27,6 @@
                 load: function() { window.jQuery(this).addClass('lazyload-loaded'); }
             }));
         }
-        var $stickers = window.jQuery('.comment-item-text .comment-sticker.lazyload', root)
-            .filter(function() {
-                return window.jQuery(this).data('argon-lazyload-initialized') !== true;
-            });
-        if ($stickers.length > 0) {
-            $stickers.data('argon-lazyload-initialized', true);
-            $stickers.lazyload(Object.assign(window.argonConfig.lazyload, {
-                load: function() { window.jQuery(this).removeClass('lazyload'); }
-            }));
-        }
         window.argonLazyloadModuleReady = true;
     }
 

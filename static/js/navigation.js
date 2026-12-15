@@ -283,14 +283,6 @@
         document.title = nextDocument.title || document.title;
     }
 
-    function syncCommentButton(nextView) {
-        var button = document.getElementById('fabtn_go_to_comment');
-        if (!button) {
-            return;
-        }
-        button.classList.toggle('d-none', !nextView.querySelector('#post_comment:not([hidden]), #comments:not([hidden])'));
-    }
-
     function repairUrl(url, mode) {
         var target = new URL(url, window.location.href);
         if (target.href === window.location.href) {
@@ -339,7 +331,6 @@
             syncPageChrome(page.document);
             copyPageView(page.view);
             execViewScripts();
-            syncCommentButton(page.view);
             if (typeof(window.argonInitPage) === 'function') {
                 window.argonInitPage(pageView);
             }

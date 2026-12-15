@@ -96,8 +96,8 @@ params:
   # 文章
   excerpt: true
   excerptLength: 120  # 首页文章摘要长度（字符数），默认 175
-  # 可选字段：time、edittime、views、comments、tags、categories、words、readingtime（read 为 views 兼容别名）
-  articleMeta: "time|views|comments|categories|words|readingtime"
+  # 可选字段：time、edittime、views、tags、categories、words、readingtime（read 为 views 兼容别名）
+  articleMeta: "time|views|categories|words|readingtime"
   showReadingtime: true
   relatedPosts:
     enabled: true
@@ -112,15 +112,6 @@ params:
     showOnHome: true
     homeLimit: 1
     homeTitle: "最近说说"
-  comments:
-    enabled: true
-    allowGuests: false
-    allowMarkdown: true
-    allowPrivate: true
-    allowAnonymous: true
-    timeZone: "Asia/Shanghai"
-    endpoint: "http://127.0.0.1:8787/api/comments"
-
   # 背景
   pageBackgroundUrl: ""
   pageBackgroundDarkUrl: ""
@@ -131,7 +122,6 @@ params:
   fab:
     showDarkmodeButton: true
     showSettingsButton: true
-    showGotocommentButton: false
 
   # 平滑滚动
   smoothscroll: 1

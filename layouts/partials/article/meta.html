@@ -13,15 +13,6 @@
 {{- if eq .Site.Params.showReadingtime false -}}
     {{- $showReadingtime = false -}}
 {{- end -}}
-{{- $commentsConfigured := false -}}
-{{- $commentEndpoint := "" -}}
-{{- with .Site.Params.comments -}}
-    {{- if reflect.IsMap . -}}
-        {{- $commentEndpoint = index . "endpoint" -}}
-        {{- $commentsConfigured = and (eq (index . "enabled") true) (eq (printf "%T" $commentEndpoint) "string") (ne $commentEndpoint "") -}}
-    {{- end -}}
-{{- end -}}
-{{- $hasCommentCount := ne (printf "%T" .Params.commentsCount) "<nil>" -}}
 {{- $renderedCount := 0 -}}
 {{- range $meta := $metaList }}
     {{- $shouldRender := false -}}
@@ -31,8 +22,6 @@
         {{- $shouldRender = $showReadingtime -}}
     {{- else if or (eq $meta "views") (eq $meta "read") -}}
         {{- $shouldRender = $showViews -}}
-    {{- else if eq $meta "comments" -}}
-        {{- $shouldRender = or $hasCommentCount $commentsConfigured -}}
     {{- else if eq $meta "categories" -}}
         {{- with $.Params.categories -}}
             {{- $shouldRender = true -}}
@@ -70,11 +59,6 @@
         <div class="post-meta-detail post-meta-detail-views d-none" data-view-count data-view-id="{{ $.RelPermalink }}" hidden aria-hidden="true">
             <i class="fa fa-eye" aria-hidden="true"></i>
             <span class="argon-view-count-value"></span>
-        </div>
-        {{- else if eq $meta "comments" -}}
-        <div class="post-meta-detail post-meta-detail-comments" data-comment-count data-comment-count-id="{{ $.RelPermalink }}" data-comment-count-endpoint="{{ $commentEndpoint }}"{{ if not $hasCommentCount }} hidden aria-hidden="true"{{ end }}>
-            <i class="fa fa-comments-o" aria-hidden="true"></i>
-            <span data-comment-count-value>{{ if $hasCommentCount }}{{ printf (T "commentCount") $.Params.commentsCount }}{{ end }}</span>
         </div>
         {{- else if eq $meta "tags" -}}
         <div class="post-meta-detail post-meta-detail-tags">
