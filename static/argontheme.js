@@ -1613,11 +1613,12 @@ function initArgonThemeColorPicker(root){
 	});
 	pickerElement.setAttribute('data-argon-pickr-initialized', 'true');
 
-	// 夜间模式颜色选择器（独立于日间；改的是 html.darkmode 作用域，默认 #BABABA）
+	// 夜间模式颜色选择器（独立于日间；改的是 html.darkmode 作用域，默认取站点参数 darkmodeThemeColor，兜底 #BABABA）
 	let darkPickerElement = root.querySelector('#theme-color-picker-darkmode');
 	if (darkPickerElement && typeof(window.Pickr) == 'function'){
 		if (darkPickerElement.getAttribute('data-argon-pickr-initialized') != 'true'){
-			let darkDefault = localStorage["argon_custom_theme_color_darkmode"] == undefined ? '#BABABA' : localStorage["argon_custom_theme_color_darkmode"];
+			let darkCfgDefault = (window.argonConfig && window.argonConfig.darkmodeThemeColor) || '#BABABA';
+			let darkDefault = localStorage["argon_custom_theme_color_darkmode"] == undefined ? darkCfgDefault : localStorage["argon_custom_theme_color_darkmode"];
 			let darkColorPicker = new Pickr({
 				el: darkPickerElement,
 				container: 'body',
@@ -1657,8 +1658,8 @@ function initArgonThemeColorPicker(root){
 			});
 			darkColorPicker.on('cancel', instance => {
 				darkColorPicker.hide();
-				darkColorPicker.setColor('#BABABA');
-				applyDarkmodeThemeColor('#BABABA', false);
+				darkColorPicker.setColor(darkCfgDefault);
+				applyDarkmodeThemeColor(darkCfgDefault, false);
 				localStorage.removeItem("argon_custom_theme_color_darkmode");
 			});
 			darkPickerElement.setAttribute('data-argon-pickr-initialized', 'true');
@@ -1722,7 +1723,7 @@ function updateThemeColor(color, save){
 if (localStorage["argon_custom_theme_color"] != undefined){
 	updateThemeColor(localStorage["argon_custom_theme_color"], false);
 }
-/* 夜间模式独立主题色：写入 html.darkmode 作用域样式（默认 #BABABA），与日间互不影响 */
+/* 夜间模式独立主题色：写入 html.darkmode 作用域样式（默认取站点参数 darkmodeThemeColor，兜底 #BABABA），与日间互不影响 */
 function applyDarkmodeThemeColor(color, save){
 	let themecolor = color;
 	let themecolor_rgbstr = hex2str(themecolor);

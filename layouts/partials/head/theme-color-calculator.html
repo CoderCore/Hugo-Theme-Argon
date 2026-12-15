@@ -60,6 +60,57 @@
 {{- $sPercent := int (math.Round (mul $s 100.0)) -}}
 {{- $lPercent := int (math.Round (mul $l 100.0)) -}}
 
+{{- /* 夜间模式独立主题色：参数 darkmodeThemeColor，缺省 #bababa（与原 style.css 硬编码一致） */ -}}
+{{- $darkThemeColor := default "#bababa" .Site.Params.darkmodeThemeColor -}}
+{{- $darkHex := lower (strings.TrimPrefix "#" $darkThemeColor) -}}
+{{- $dr := 0 -}}
+{{- $dg := 0 -}}
+{{- $db := 0 -}}
+{{- if eq (len $darkHex) 6 -}}
+    {{- $hexDigits := dict "0" 0 "1" 1 "2" 2 "3" 3 "4" 4 "5" 5 "6" 6 "7" 7 "8" 8 "9" 9 "a" 10 "b" 11 "c" 12 "d" 13 "e" 14 "f" 15 -}}
+    {{- $drHigh := index $hexDigits (substr $darkHex 0 1) -}}
+    {{- $drLow := index $hexDigits (substr $darkHex 1 1) -}}
+    {{- $dgHigh := index $hexDigits (substr $darkHex 2 1) -}}
+    {{- $dgLow := index $hexDigits (substr $darkHex 3 1) -}}
+    {{- $dbHigh := index $hexDigits (substr $darkHex 4 1) -}}
+    {{- $dbLow := index $hexDigits (substr $darkHex 5 1) -}}
+    {{- $dr = add (mul $drHigh 16) $drLow -}}
+    {{- $dg = add (mul $dgHigh 16) $dgLow -}}
+    {{- $db = add (mul $dbHigh 16) $dbLow -}}
+{{- end -}}
+{{- $darkRgbStr := printf "%d, %d, %d" $dr $dg $db -}}
+{{- $drf := div (mul $dr 1.0) 255.0 -}}
+{{- $dgf := div (mul $dg 1.0) 255.0 -}}
+{{- $dbf := div (mul $db 1.0) 255.0 -}}
+{{- $dmax := math.Max $drf $dgf $dbf -}}
+{{- $dmin := math.Min $drf $dgf $dbf -}}
+{{- $ddelta := sub $dmax $dmin -}}
+{{- $dh := 0.0 -}}
+{{- $ds := 0.0 -}}
+{{- $dl := div (add $dmax $dmin) 2.0 -}}
+{{- if gt $ddelta 0.0 -}}
+    {{- if lt $dl 0.5 -}}
+        {{- $ds = div $ddelta (add $dmax $dmin) -}}
+    {{- else -}}
+        {{- $ds = div $ddelta (sub 2.0 $dmax $dmin) -}}
+    {{- end -}}
+    {{- $ddelR := div (add (div (sub $dmax $drf) 6.0) (div $ddelta 2.0)) $ddelta -}}
+    {{- $ddelG := div (add (div (sub $dmax $dgf) 6.0) (div $ddelta 2.0)) $ddelta -}}
+    {{- $ddelB := div (add (div (sub $dmax $dbf) 6.0) (div $ddelta 2.0)) $ddelta -}}
+    {{- if eq $drf $dmax -}}
+        {{- $dh = sub $ddelB $ddelG -}}
+    {{- else if eq $dgf $dmax -}}
+        {{- $dh = add (sub (div 1.0 3.0) $ddelB) $ddelR -}}
+    {{- else -}}
+        {{- $dh = add (sub (div 2.0 3.0) $ddelR) $ddelG -}}
+    {{- end -}}
+    {{- if lt $dh 0.0 -}}{{- $dh = add $dh 1.0 -}}{{- end -}}
+    {{- if gt $dh 1.0 -}}{{- $dh = sub $dh 1.0 -}}{{- end -}}
+{{- end -}}
+{{- $darkH := int (math.Round (mul $dh 360.0)) -}}
+{{- $darkS := int (math.Round (mul $ds 100.0)) -}}
+{{- $darkL := int (math.Round (mul $dl 100.0)) -}}
+
 <style id="themecolor_css">
 	:root {
 		--themecolor: {{ $themeColor }};
@@ -88,5 +139,19 @@
 	html.darkmode body {
 		--color-selection: rgb(var(--color-shade-70));
 		--color-selection-rgbstr: var(--color-shade-70);
+	}
+	/* 夜间独立主题色首屏（参数 darkmodeThemeColor，缺省 #bababa）。
+	   !important 用于压过日间 JS 写进 <html> 的内联值；dark0~light/tint/shade 等派生色
+	   由上方 :root 的 hsl(var(...)) 表达式随被覆盖的 H/S/L/R/G/B 自动级联。
+	   用户在设置弹窗选色后由 argontheme.js 追加更高优先级的覆盖样式。 */
+	html.darkmode {
+		--themecolor: {{ $darkThemeColor }} !important;
+		--themecolor-R: {{ $dr }} !important;
+		--themecolor-G: {{ $dg }} !important;
+		--themecolor-B: {{ $db }} !important;
+		--themecolor-H: {{ $darkH }} !important;
+		--themecolor-S: {{ $darkS }} !important;
+		--themecolor-L: {{ $darkL }} !important;
+		--themecolor-rgbstr: {{ $darkRgbStr }} !important;
 	}
 </style>

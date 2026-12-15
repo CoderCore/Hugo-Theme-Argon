@@ -141,6 +141,7 @@
     };
     var argonConfig = {
         language: "{{ default "zh_CN" .Site.Language.Lang }}",
+        darkmodeThemeColor: "{{ default "#bababa" .Site.Params.darkmodeThemeColor }}",
         {{- if $zoomifyEnabled }}
         zoomify: {
             duration: {{ default 200 .Site.Params.zoomifyDuration }},
