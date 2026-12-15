@@ -10,7 +10,6 @@ pages: Pages
 shuoshuo: Notes
 shuoshuoCount: notes
 timeline: Timeline
-msgboard: Message Board
 noPosts: No content yet
 no_posts_desc: There are no posts to display.
 author: Author
@@ -20,7 +19,6 @@ articleCount: "%d articles"
 monthHeading: "%s"
 publishedEdited: "Published %s | Edited %s"
 viewCount: Views
-commentCount: "%d"
 wordCount: "%d words"
 allTags: All Tags
 allCategories: All Categories
@@ -65,11 +63,6 @@ nextPost: Next Post
 relatedPosts: Related Posts
 tableOfContents: Table of Contents
 
-# Comments
-comments: Comments
-noComments: No comments yet
-leaveComment: Leave a comment
-
 # Pagination
 page: Page
 of: of
@@ -82,15 +75,6 @@ next: Next
 searchPlaceholder: Enter keywords to search...
 searchResults: Search Results
 noResults: No results found
-
-# Sidebar
-announcement: Announcement
-overview: Site Overview
-catalog: Table of Contents
-articlesCount: Articles
-categoriesCount: Categories
-tagsCount: Tags
-visitors: Visitors
 
 # 404
 notFound: Page Not Found
@@ -107,17 +91,6 @@ filter: Filter
 borderRadius: Border Radius
 themeColor: Theme Color
 backToTop: Back to top
-comment: Comment
-commentContent: Write a comment
-commentSubmit: Post comment
-cancelReply: Cancel reply
-commentPagination: Comment pages
-commentLogin: Sign in with GitHub
-commentLogout: Sign out
-commentLoggedIn: Signed in with GitHub
-commentLoginRequired: Sign in with GitHub before posting a comment
-commentGuestMode: Posting as a guest
-commentAuthFailed: Could not load GitHub login state. Please try again.
 menu: Menu
 share: Share
 donate: Donate

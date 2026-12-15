@@ -10,7 +10,6 @@ pages: 页面
 shuoshuo: 说说
 shuoshuoCount: 条说说
 timeline: 时间线
-msgboard: 留言板
 noPosts: 暂无内容
 no_posts_desc: 暂无文章可显示
 author: 作者
@@ -20,7 +19,6 @@ articleCount: "%d 篇文章"
 monthHeading: "%s 月"
 publishedEdited: "发布于 %s | 编辑于 %s"
 viewCount: 阅读次数
-commentCount: "%d"
 wordCount: "%d 字"
 allTags: 所有标签
 allCategories: 所有分类
@@ -65,11 +63,6 @@ nextPost: 下一篇
 relatedPosts: 相关文章
 tableOfContents: 文章目录
 
-# 评论
-comments: 评论
-noComments: 暂无评论
-leaveComment: 发表评论
-
 # 分页
 page: 页
 of: 共
@@ -82,15 +75,6 @@ next: 下一页
 searchPlaceholder: 输入关键词搜索...
 searchResults: 搜索结果
 noResults: 没有找到结果
-
-# 侧边栏
-announcement: 公告
-overview: 站点概览
-catalog: 文章目录
-articlesCount: 文章数
-categoriesCount: 分类数
-tagsCount: 标签数
-visitors: 访客数
 
 # 404
 notFound: 页面未找到
@@ -107,17 +91,6 @@ filter: 滤镜
 borderRadius: 圆角
 themeColor: 主题色
 backToTop: 回到顶部
-comment: 评论
-commentContent: 写下你的评论
-commentSubmit: 发表评论
-cancelReply: 取消回复
-commentPagination: 评论分页
-commentLogin: 使用 GitHub 登录
-commentLogout: 退出登录
-commentLoggedIn: 已登录 GitHub
-commentLoginRequired: 请先使用 GitHub 登录后再发表评论
-commentGuestMode: 当前以访客身份发表评论
-commentAuthFailed: GitHub 登录状态获取失败，请稍后重试
 menu: 菜单
 share: 分享
 donate: 赞赏
