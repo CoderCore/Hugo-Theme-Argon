@@ -67,7 +67,7 @@
             {{- block "information-card" . -}}{{ end }}
         </div>
 
-        {{- partial "sidebar/sidebar.html" . -}}
+        {{- /* 单栏布局（pageLayout: single）：侧栏不再渲染。原 partial "sidebar/sidebar.html" 仅被 CSS display:none 隐藏，公告/横幅/菜单均为死代码 */ -}}
 
         <div id="primary" class="content-area">
             <main id="main" class="site-main{{ block "main-class" . }}{{ end }}" role="main">

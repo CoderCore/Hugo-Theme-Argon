@@ -13,17 +13,7 @@
 {{- /* --- END: BANNER LOGIC --- */ -}}
 
 <section id="banner" class="banner section section-lg section-shaped banner-size-{{ $bannerSize }}">
-    <div class="shape {{ if index $banner "backgroundHideShapes" }}{{ else }}shape-style-1{{ end }} {{ default "shape-primary" (index $banner "backgroundColorType") }}">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+    {{- /* 装饰性 shape 圆圈（原 9 个空 span + shape-style-1 CSS）已移除：本站不使用该效果 */ -}}
 
     <div id="banner_container" class="banner-container container text-center">
         {{- if not $enableTypingEffect }}
