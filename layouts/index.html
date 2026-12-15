@@ -22,20 +22,6 @@
 {{- if gt (len $paginator.Pages) 0 -}}
     {{- partial "pagination.html" . -}}
 {{- end -}}
-{{- $shuoshuo := .Site.Params.shuoshuo -}}
-{{- if and (reflect.IsMap $shuoshuo) (eq (index $shuoshuo "showOnHome") true) -}}
-    {{- $limit := default 3 (index $shuoshuo "homeLimit") -}}
-    {{- $notes := where .Site.RegularPages "Type" "shuoshuo" | first $limit -}}
-    {{- if $notes }}
-    <section class="home-shuoshuo mt-4" aria-labelledby="home-shuoshuo-title">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 id="home-shuoshuo-title" class="h4 mb-0">{{ default (T "shuoshuo") (index $shuoshuo "homeTitle") }}</h2>
-            <a href="{{ "shuoshuo/" | relLangURL }}">{{ T "readMore" }}</a>
-        </div>
-        {{- range $notes }}{{ partial "shuoshuo/preview.html" . }}{{ end }}
-    </section>
-    {{- end }}
-{{- end }}
 {{- end -}}
 
 {{- define "main-class" -}}

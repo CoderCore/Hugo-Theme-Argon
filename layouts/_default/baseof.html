@@ -29,8 +29,6 @@
     {{- $htmlClasses = printf "%s%s" $htmlClasses "single-column " -}}
 {{- else if eq $pageLayout "double-reverse" -}}
     {{- $htmlClasses = printf "%s%s" $htmlClasses "double-column-reverse " -}}
-{{- else if eq $pageLayout "triple" -}}
-    {{- $htmlClasses = printf "%s%s" $htmlClasses "triple-column " -}}
 {{- end -}}
 {{- if .Site.Params.transparentBanner -}}
     {{- $htmlClasses = printf "%s%s" $htmlClasses "argon-yaml-transparent-banner " -}}

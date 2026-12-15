@@ -1,14 +1,4 @@
 {{- $metaList := split (default "time|categories|words|readingtime" .Site.Params.articleMeta) "|" -}}
-{{- $viewCounter := dict -}}
-{{- with .Site.Params.viewCounter -}}
-    {{- if reflect.IsMap . -}}
-        {{- $viewCounter = . -}}
-    {{- end -}}
-{{- end -}}
-{{- $showViews := false -}}
-{{- if and (eq (index $viewCounter "enabled") true) (eq (printf "%T" (index $viewCounter "endpoint")) "string") (ne (index $viewCounter "endpoint") "") -}}
-    {{- $showViews = true -}}
-{{- end -}}
 {{- $showReadingtime := true -}}
 {{- if eq .Site.Params.showReadingtime false -}}
     {{- $showReadingtime = false -}}
@@ -20,8 +10,6 @@
         {{- $shouldRender = true -}}
     {{- else if eq $meta "readingtime" -}}
         {{- $shouldRender = $showReadingtime -}}
-    {{- else if or (eq $meta "views") (eq $meta "read") -}}
-        {{- $shouldRender = $showViews -}}
     {{- else if eq $meta "categories" -}}
         {{- with $.Params.categories -}}
             {{- $shouldRender = true -}}
@@ -54,11 +42,6 @@
                 {{- if gt $idx 0 }} , {{ end -}}
                 <span class="post-meta-detail-category">{{ $cat }}</span>
             {{- end }}
-        </div>
-        {{- else if or (eq $meta "views") (eq $meta "read") -}}
-        <div class="post-meta-detail post-meta-detail-views d-none" data-view-count data-view-id="{{ $.RelPermalink }}" hidden aria-hidden="true">
-            <i class="fa fa-eye" aria-hidden="true"></i>
-            <span class="argon-view-count-value"></span>
         </div>
         {{- else if eq $meta "tags" -}}
         <div class="post-meta-detail post-meta-detail-tags">

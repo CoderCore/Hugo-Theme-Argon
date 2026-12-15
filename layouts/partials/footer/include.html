@@ -1,11 +1,2 @@
-{{- $viewCounterEnabled := false -}}
-{{- with .Site.Params.viewCounter -}}
-    {{- if reflect.IsMap . -}}
-        {{- $viewCounterEnabled = eq (index . "enabled") true -}}
-    {{- end -}}
-{{- end -}}
 <script defer src="{{ "/argontheme.js" | relURL }}?v=toolbar-blur-2"></script>
-{{- if $viewCounterEnabled }}
-<script defer src="{{ "/js/view-counter.js" | relURL }}?v=counter-3"></script>
-{{- end }}
 <script defer src="{{ "/js/navigation.js" | relURL }}?v=navigation-7"></script>
